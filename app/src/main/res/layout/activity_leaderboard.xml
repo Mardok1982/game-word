@@ -9,6 +9,13 @@
         android:scaleType="centerCrop"
         android:src="@drawable/liv09_spazio" />
 
+    <it.playwords.game.AmbientView
+        android:id="@+id/ambient"
+        android:tag="9"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent" />
+
+
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="match_parent"

@@ -54,6 +54,7 @@ public class StartActivity extends Activity {
         // Sfondo del livello a cui è arrivato l'ultimo giocatore (o la spiaggia)
         int level = players.isEmpty() ? 1 : Levels.level(players.get(players.size() - 1).round);
         ((ImageView) findViewById(R.id.bg)).setImageResource(Levels.background(level));
+        ((AmbientView) findViewById(R.id.ambient)).setLevel(level);
 
         if (players.isEmpty() && !askedFirstPlayer) {
             askedFirstPlayer = true;

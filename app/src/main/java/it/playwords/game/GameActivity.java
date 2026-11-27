@@ -33,6 +33,7 @@ public class GameActivity extends Activity implements BoardView.Listener {
     private final WordGame game = new WordGame();
 
     private ImageView bg;
+    private AmbientView ambient;
     private BoardView board;
     private TextView timerView, scoreView, wordView, statusView, foundView, levelLabel;
     private ProgressBar progress;
@@ -67,6 +68,7 @@ public class GameActivity extends Activity implements BoardView.Listener {
         }
 
         bg = findViewById(R.id.bg);
+        ambient = findViewById(R.id.ambient);
         board = findViewById(R.id.board);
         timerView = findViewById(R.id.timer);
         scoreView = findViewById(R.id.score);
@@ -94,6 +96,7 @@ public class GameActivity extends Activity implements BoardView.Listener {
         updateHeader();
         bg.setImageResource(Levels.background(Levels.level(player.round)));
         shownLevel = Levels.level(player.round);
+        ambient.setLevel(shownLevel);
 
         showOverlay("Caricamento…", "", "Preparo il dizionario", null, null, null, null);
         new Thread(() -> {
@@ -122,6 +125,10 @@ public class GameActivity extends Activity implements BoardView.Listener {
         if (level != shownLevel) {
             shownLevel = level;
             crossfadeBackground(Levels.background(level));
+            ambient.animate().alpha(0f).setDuration(250).withEndAction(() -> {
+                ambient.setLevel(level);
+                ambient.animate().alpha(1f).setDuration(450).start();
+            }).start();
         }
         updateHeader();
         resetRoundViews();
