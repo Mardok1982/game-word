@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#2A145E">
+
+    <!-- raggiera che ruota dietro la corona -->
+    <ImageView
+        android:id="@+id/burst"
+        android:layout_width="720dp"
+        android:layout_height="720dp"
+        android:layout_gravity="center"
+        android:alpha="0"
+        android:src="@drawable/win_burst" />
+
+    <it.playwords.game.ConfettiView
+        android:layout_width="match_parent"
+        android:layout_height="match_parent" />
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:gravity="center"
+        android:orientation="vertical"
+        android:padding="24dp">
+
+        <ImageView
+            android:id="@+id/crown"
+            android:layout_width="240dp"
+            android:layout_height="192dp"
+            android:scaleX="0"
+            android:scaleY="0"
+            android:src="@drawable/win_crown" />
+
+        <TextView
+            android:id="@+id/youWin"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="36dp"
+            android:alpha="0"
+            android:shadowColor="#C62828"
+            android:shadowDx="0"
+            android:shadowDy="5"
+            android:shadowRadius="1"
+            android:text="YOU WIN"
+            android:textColor="#FFEB3B"
+            android:textSize="62sp"
+            android:textStyle="bold" />
+
+        <TextView
+            android:id="@+id/details"
+            style="@style/ShadowText"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:alpha="0"
+            android:gravity="center"
+            android:textSize="18sp" />
+
+        <Button
+            android:id="@+id/btnRestart"
+            style="@style/BigButton"
+            android:layout_width="match_parent"
+            android:layout_marginTop="40dp"
+            android:alpha="0"
+            android:text="Ricomincia dal livello 1 ▶" />
+
+        <Button
+            android:id="@+id/btnMenu"
+            style="@style/BigButton"
+            android:layout_width="match_parent"
+            android:layout_height="46dp"
+            android:layout_marginTop="10dp"
+            android:alpha="0"
+            android:background="@drawable/btn_purple"
+            android:text="Classifica"
+            android:textSize="16sp" />
+    </LinearLayout>
+</FrameLayout>
