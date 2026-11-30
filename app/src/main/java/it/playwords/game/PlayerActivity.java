@@ -126,8 +126,8 @@ public class PlayerActivity extends Activity {
         }
         store.save(player);
         if (isNew) {
-            Intent i = new Intent(this, GameActivity.class);
-            i.putExtra(GameActivity.EXTRA_PLAYER, player.id);
+            Intent i = new Intent(this, HomeActivity.class);
+            i.putExtra(HomeActivity.EXTRA_PLAYER, player.id);
             startActivity(i);
         }
         finish();

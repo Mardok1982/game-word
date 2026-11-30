@@ -221,9 +221,9 @@ public class GameActivity extends Activity implements BoardView.Listener {
             sb.append("\nTotale partita: ").append(player.runScore);
             if (!missed.isEmpty()) sb.append("\n\nTi sono sfuggite: ").append(missed);
             boolean levelDone = Levels.roundInLevel(player.round) == 1;
-            showOverlay(levelDone ? "Livello completato! 🎉" : "Prova superata! 🎉",
+            Celebration.show(this, () -> showOverlay(levelDone ? "Livello completato! 🎉" : "Prova superata! 🎉",
                     levelDone ? "Si passa al livello " + Levels.level(player.round) : "",
-                    sb.toString(), "Avanti ▶", this::showIntro, "Menu", this::finish);
+                    sb.toString(), "Avanti ▶", this::showIntro, "Menu", this::finish));
         } else {
             String txt = "Hai fatto " + score + " punti su " + target + ".\nRiprova con una griglia nuova!";
             if (!missed.isEmpty()) txt += "\n\nParole possibili: " + missed;

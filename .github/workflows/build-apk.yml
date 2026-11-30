@@ -21,15 +21,15 @@ jobs:
         run: |
           chmod +x gradlew
           ./gradlew assembleDebug --no-daemon
-          cp app/build/outputs/apk/debug/app-debug.apk PlayWithTheWords.apk
+          cp app/build/outputs/apk/debug/app-debug.apk MaryGame.apk
       - uses: actions/upload-artifact@v4
         with:
-          name: PlayWithTheWords-apk
-          path: PlayWithTheWords.apk
+          name: MaryGame-apk
+          path: MaryGame.apk
       - name: Pubblica come release "ultima"
         if: github.ref == 'refs/heads/main'
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           gh release delete ultima --yes --cleanup-tag || true
-          gh release create ultima PlayWithTheWords.apk --title "PlayWithTheWords (ultima versione)" --notes "APK compilato automaticamente dal commit ${GITHUB_SHA::7}" --target "$GITHUB_SHA"
+          gh release create ultima MaryGame.apk --title "MaryGame (ultima versione)" --notes "APK compilato automaticamente dal commit ${GITHUB_SHA::7}" --target "$GITHUB_SHA"

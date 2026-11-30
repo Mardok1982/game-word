@@ -15,12 +15,17 @@ import java.util.List;
 public class PlayerAdapter extends BaseAdapter {
 
     private final Context ctx;
-    private final boolean rankingMode;
+    public static final int MODE_PLAYERS = 0, MODE_WORDS = 1, MODE_SEARCH = 2, MODE_QUIZ = 3;
+    private int mode;
     private final List<Player> items = new ArrayList<>();
 
-    public PlayerAdapter(Context ctx, boolean rankingMode) {
+    public PlayerAdapter(Context ctx, int mode) {
         this.ctx = ctx;
-        this.rankingMode = rankingMode;
+        this.mode = mode;
+    }
+
+    public void setMode(int mode) {
+        this.mode = mode;
     }
 
     public void setItems(List<Player> list) {
@@ -57,18 +62,28 @@ public class PlayerAdapter extends BaseAdapter {
         TextView right = v.findViewById(R.id.right);
         String crowns = p.wins > 0 ? "👑 x" + p.wins : "";
 
-        if (rankingMode) {
+        if (mode != MODE_PLAYERS) {
             rank.setVisibility(View.VISIBLE);
             String[] medals = {"🥇", "🥈", "🥉"};
             rank.setText(position < 3 ? medals[position] : String.valueOf(position + 1));
+        }
+        if (mode == MODE_SEARCH) {
+            info.setText("Arrivato al livello " + p.wsLevel + " di " + WordSearch.LEVELS);
+            right.setText(p.wsDone + "\nquadri");
+        } else if (mode == MODE_QUIZ) {
+            info.setText("Livello " + p.quizLevel + " di " + QuizActivity.levels()
+                    + (p.quizRounds > 0 ? "  👑 x" + p.quizRounds : ""));
+            right.setText(p.quizCorrect + "\ngiuste");
+        } else if (mode == MODE_WORDS) {
             int best = Math.min(p.bestRound, Levels.TOTAL_ROUNDS - 1);
             info.setText((p.wins > 0 ? "Gioco completato " : "Arrivato a liv. " + Levels.level(best)
                     + " · prova " + Levels.roundInLevel(best)) + (crowns.isEmpty() ? "" : "  " + crowns));
             right.setText(p.bestScore + "\npunti");
         } else {
             rank.setVisibility(View.GONE);
-            info.setText(p.progressLabel() + (crowns.isEmpty() ? "" : "  " + crowns));
-            right.setText(p.runScore + " pt ▶");
+            info.setText("Parole liv. " + Levels.level(p.round) + " · Crucipuzzle liv. " + p.wsLevel
+                    + " · Quiz liv. " + p.quizLevel + (crowns.isEmpty() ? "" : "  " + crowns));
+            right.setText("▶");
         }
         return v;
     }

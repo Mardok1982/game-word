@@ -1,0 +1,119 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+
+    <ImageView
+        android:id="@+id/bg"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:scaleType="centerCrop"
+        android:src="@drawable/liv01_spiaggia" />
+
+    <it.playwords.game.AmbientView
+        android:id="@+id/ambient"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent" />
+
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:fillViewport="true">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center_horizontal"
+            android:orientation="vertical"
+            android:padding="20dp">
+
+            <ImageView
+                android:id="@+id/avatar"
+                android:layout_width="96dp"
+                android:layout_height="96dp"
+                android:layout_marginTop="12dp" />
+
+            <TextView
+                android:id="@+id/hello"
+                style="@style/ShadowText"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:textSize="28sp"
+                android:textStyle="bold" />
+
+            <TextView
+                style="@style/ShadowText"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="14dp"
+                android:text="A cosa giochiamo?"
+                android:textSize="17sp" />
+
+            <LinearLayout
+                android:id="@+id/cardWords"
+                style="@style/GameCard">
+
+                <TextView style="@style/GameCardEmoji" android:text="🔤" />
+
+                <LinearLayout style="@style/GameCardTexts">
+
+                    <TextView style="@style/GameCardTitle" android:text="Play with the words" />
+
+                    <TextView android:id="@+id/infoWords" style="@style/GameCardInfo" />
+                </LinearLayout>
+            </LinearLayout>
+
+            <LinearLayout
+                android:id="@+id/cardSearch"
+                style="@style/GameCard">
+
+                <TextView style="@style/GameCardEmoji" android:text="🔍" />
+
+                <LinearLayout style="@style/GameCardTexts">
+
+                    <TextView style="@style/GameCardTitle" android:text="Crucipuzzle" />
+
+                    <TextView android:id="@+id/infoSearch" style="@style/GameCardInfo" />
+                </LinearLayout>
+            </LinearLayout>
+
+            <LinearLayout
+                android:id="@+id/cardQuiz"
+                style="@style/GameCard">
+
+                <TextView style="@style/GameCardEmoji" android:text="🎬" />
+
+                <LinearLayout style="@style/GameCardTexts">
+
+                    <TextView style="@style/GameCardTitle" android:text="Quiz Film" />
+
+                    <TextView android:id="@+id/infoQuiz" style="@style/GameCardInfo" />
+                </LinearLayout>
+            </LinearLayout>
+
+            <Space
+                android:layout_width="match_parent"
+                android:layout_height="0dp"
+                android:layout_weight="1"
+                android:minHeight="12dp" />
+
+            <Button
+                android:id="@+id/btnRanking"
+                style="@style/BigButton"
+                android:layout_width="match_parent"
+                android:layout_marginTop="12dp"
+                android:background="@drawable/btn_purple"
+                android:text="🏆 Classifica" />
+
+            <Button
+                android:id="@+id/btnChange"
+                style="@style/BigButton"
+                android:layout_width="match_parent"
+                android:layout_height="46dp"
+                android:layout_marginTop="10dp"
+                android:text="Cambia giocatore"
+                android:textSize="16sp" />
+        </LinearLayout>
+    </ScrollView>
+</FrameLayout>

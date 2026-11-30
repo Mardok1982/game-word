@@ -27,7 +27,7 @@ public class StartActivity extends Activity {
 
         list = findViewById(R.id.players);
         empty = findViewById(R.id.empty);
-        adapter = new PlayerAdapter(this, false);
+        adapter = new PlayerAdapter(this, PlayerAdapter.MODE_PLAYERS);
         list.setAdapter(adapter);
 
         list.setOnItemClickListener((parent, view, position, id) ->
@@ -63,13 +63,13 @@ public class StartActivity extends Activity {
     }
 
     private void play(Player p) {
-        Intent i = new Intent(this, GameActivity.class);
-        i.putExtra(GameActivity.EXTRA_PLAYER, p.id);
+        Intent i = new Intent(this, HomeActivity.class);
+        i.putExtra(HomeActivity.EXTRA_PLAYER, p.id);
         startActivity(i);
     }
 
     private void playerMenu(Player p) {
-        String[] items = {"Gioca", "Modifica nome e foto", "Ricomincia da capo", "Elimina giocatore"};
+        String[] items = {"Gioca", "Modifica nome e foto", "Ricomincia da capo (Play with the words)", "Elimina giocatore"};
         new AlertDialog.Builder(this)
                 .setTitle(p.name)
                 .setItems(items, (d, which) -> {
@@ -80,7 +80,7 @@ public class StartActivity extends Activity {
                         i.putExtra(PlayerActivity.EXTRA_PLAYER, p.id);
                         startActivity(i);
                     } else if (which == 2) {
-                        confirm("Ricominciare dal livello 1?",
+                        confirm("Ricominciare Play with the words dal livello 1?",
                                 "Il record in classifica resta salvato.", () -> {
                                     p.round = 0;
                                     p.runScore = 0;

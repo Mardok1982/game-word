@@ -28,7 +28,7 @@
             android:layout_height="wrap_content"
             android:layout_marginTop="28dp"
             android:gravity="center"
-            android:text="Play with\nthe words"
+            android:text="Mary Game"
             android:textSize="44sp"
             android:textStyle="bold" />
 
@@ -38,7 +38,7 @@
             android:layout_height="wrap_content"
             android:layout_marginBottom="16dp"
             android:gravity="center"
-            android:text="10 livelli · 100 prove · 1 corona"
+            android:text="Parole · Crucipuzzle · Quiz Film"
             android:textSize="16sp" />
 
         <LinearLayout

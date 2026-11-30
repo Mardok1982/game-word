@@ -95,14 +95,21 @@ public class PlayerStore {
         saveAll(list);
     }
 
-    /** Classifica: miglior punteggio, poi vittorie, poi progresso. */
-    public List<Player> ranking() {
+    /** Classifica per gioco (vedi PlayerAdapter.MODE_*). */
+    public List<Player> ranking(int mode) {
         List<Player> list = loadAll();
-        Collections.sort(list, (a, b) -> {
-            if (a.bestScore != b.bestScore) return b.bestScore - a.bestScore;
-            if (a.wins != b.wins) return b.wins - a.wins;
-            return b.bestRound - a.bestRound;
-        });
+        if (mode == PlayerAdapter.MODE_SEARCH) {
+            Collections.sort(list, (a, b) -> a.wsDone != b.wsDone ? b.wsDone - a.wsDone : b.wsLevel - a.wsLevel);
+        } else if (mode == PlayerAdapter.MODE_QUIZ) {
+            Collections.sort(list, (a, b) -> a.quizCorrect != b.quizCorrect
+                    ? b.quizCorrect - a.quizCorrect : b.quizLevel - a.quizLevel);
+        } else {
+            Collections.sort(list, (a, b) -> {
+                if (a.bestScore != b.bestScore) return b.bestScore - a.bestScore;
+                if (a.wins != b.wins) return b.wins - a.wins;
+                return b.bestRound - a.bestRound;
+            });
+        }
         return list;
     }
 }

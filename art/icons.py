@@ -122,7 +122,7 @@ def icon_b():
       <stop offset="1" stop-color="#FFF3B0" stop-opacity="0"/></radialGradient>'''
     bg = f'<rect width="{S}" height="{S}" fill="url(#bgB)"/><g fill="url(#rayF)">{rays}</g>'
     w = 320
-    fg = tile((S - w) / 2, 418, w, 'W', ink='#5B2DC4', pts=None, fs=w * 0.66)
+    fg = tile((S - w) / 2, 418, w, 'M', ink='#5B2DC4', pts=None, fs=w * 0.66)
     fg += crown(S / 2, 352, 240)
     return bg_defs + GOLD_DEFS, bg, fg
 

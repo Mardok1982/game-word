@@ -25,6 +25,21 @@
             android:windowSoftInputMode="adjustResize" />
 
         <activity
+            android:name=".HomeActivity"
+            android:exported="false"
+            android:screenOrientation="portrait" />
+
+        <activity
+            android:name=".WordSearchActivity"
+            android:exported="false"
+            android:screenOrientation="portrait" />
+
+        <activity
+            android:name=".QuizActivity"
+            android:exported="false"
+            android:screenOrientation="portrait" />
+
+        <activity
             android:name=".GameActivity"
             android:exported="false"
             android:screenOrientation="portrait" />
