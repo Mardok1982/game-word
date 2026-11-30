@@ -7,7 +7,9 @@ Raccolta di giochi di parole e di cinema per Android, tutta in italiano.
 - **Crucipuzzle**: 140 livelli su 28 temi (animali, cucina italiana, città, cinema...). Si parte con griglie 8×8 e parole solo → e ↓, si arriva a 12×12 con parole in tutte le direzioni. 3 aiuti per quadro.
 - **Quiz Film**: 210 domande sul cinema dagli anni '60 a oggi (attori, registi, personaggi, trame), divise in 21 livelli da 10 domande. Hai 20 secondi per risposta e ne servono 7 giuste per passare.
 
-Quando superi un livello partono coriandoli, una musichetta e una scritta a caso tra "Daje!", "Annamo!", "Forza Marì!" e "Alla grandissima!".
+Quando superi un livello la scritta esplode dal centro (font Bangers) con la raggiera che gira, coriandoli e musichetta: a caso tra "Daje!", "Annamo!", "Forza Marì!" e "Alla grandissima!".
+
+**Suoni:** "plop" delle tessere che sale di tono come in Ruzzle, suoni per parola giusta/sbagliata e un ambiente sonoro per ogni paesaggio (onde e gabbiani, città, uccelli e campanacci, cicale, vento del deserto, bolle, foglie, campanelle, spazio, aurora). Si spengono dal menu con "Suoni: sì/no".
 
 Ogni giocatore ha nome e foto. La **classifica** ha una scheda per ogni gioco.
 
@@ -17,4 +19,5 @@ https://github.com/Mardok1982/game-word/releases/download/ultima/MaryGame.apk
 
 ## Crediti
 - Dizionario di "Play with the words": [an-array-of-italian-words](https://www.npmjs.com/package/an-array-of-italian-words) (MIT) e [italian-words-dict](https://www.npmjs.com/package/italian-words-dict) (morph-it, CC BY-SA).
-- Sfondi, icona, musichetta, temi del crucipuzzle e domande del quiz: creati per questo progetto (sorgenti in `art/`).
+- Sfondi, icona, musichetta, effetti e ambienti sonori, temi del crucipuzzle e domande del quiz: creati per questo progetto (sorgenti in `art/`).
+- Font [Bangers](https://fonts.google.com/specimen/Bangers) di Vernon Adams, licenza SIL Open Font License 1.1 (`art/BANGERS-OFL.txt`).

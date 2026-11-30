@@ -97,6 +97,7 @@ public class GameActivity extends Activity implements BoardView.Listener {
         bg.setImageResource(Levels.background(Levels.level(player.round)));
         shownLevel = Levels.level(player.round);
         ambient.setLevel(shownLevel);
+        Sound.preload(this);
 
         showOverlay("Caricamento…", "", "Preparo il dizionario", null, null, null, null);
         new Thread(() -> {
@@ -127,6 +128,7 @@ public class GameActivity extends Activity implements BoardView.Listener {
             crossfadeBackground(Levels.background(level));
             ambient.animate().alpha(0f).setDuration(250).withEndAction(() -> {
                 ambient.setLevel(level);
+                Sound.ambient(this, level);
                 ambient.animate().alpha(1f).setDuration(450).start();
             }).start();
         }
@@ -407,12 +409,14 @@ public class GameActivity extends Activity implements BoardView.Listener {
     @Override
     protected void onPause() {
         super.onPause();
+        Sound.stopAmbient();
         if (timer != null) timer.cancel();
     }
 
     @Override
     protected void onResume() {
         super.onResume();
+        if (shownLevel > 0) Sound.ambient(this, shownLevel);
         if (playing && remainingMs > 0) startTimer();
     }
 

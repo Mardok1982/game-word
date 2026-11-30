@@ -107,6 +107,15 @@
                 android:text="🏆 Classifica" />
 
             <Button
+                android:id="@+id/btnSound"
+                style="@style/BigButton"
+                android:layout_width="match_parent"
+                android:layout_height="46dp"
+                android:layout_marginTop="10dp"
+                android:background="@drawable/btn_purple"
+                android:textSize="16sp" />
+
+            <Button
                 android:id="@+id/btnChange"
                 style="@style/BigButton"
                 android:layout_width="match_parent"

@@ -148,6 +148,8 @@ public class QuizActivity extends Activity {
         int scene = (level - 1) % 10 + 1;
         bg.setImageResource(Levels.background(scene));
         ambient.setLevel(scene);
+        currentScene = scene;
+        Sound.ambient(this, scene);
         String decade = levelQs.get(0).decade;
         levelLabel.setText(player.name + " · Quiz Film · Livello " + level + "/" + levels());
         decadeLabel.setText("🎬 " + decade);
@@ -219,6 +221,8 @@ public class QuizActivity extends Activity {
         stopTimer();
         for (Button b : buttons) b.setEnabled(false);
         boolean ok = pos == correctPos;
+        if (ok) Sound.ok(this);
+        else Sound.bad(this);
         if (ok) {
             correct++;
             player.quizCorrect++;
@@ -300,6 +304,7 @@ public class QuizActivity extends Activity {
     @Override
     protected void onPause() {
         super.onPause();
+        Sound.stopAmbient();
         // se l'app va in pausa durante una domanda, alla ripresa la domanda riparte
         if (answering) {
             stopTimer();
@@ -309,10 +314,12 @@ public class QuizActivity extends Activity {
     }
 
     private boolean pausedMidQuestion;
+    private int currentScene = 1;
 
     @Override
     protected void onResume() {
         super.onResume();
+        Sound.ambient(this, currentScene);
         if (pausedMidQuestion) {
             pausedMidQuestion = false;
             showQuestion();

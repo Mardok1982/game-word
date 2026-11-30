@@ -72,6 +72,7 @@ public class WordSearchActivity extends Activity implements WordSearchView.Liste
             shownScene = scene;
             bg.setImageResource(Levels.background(scene));
             ambient.setLevel(scene);
+            Sound.ambient(this, scene);
         }
         levelLabel.setText(player.name + " · Livello " + level + "/" + WordSearch.LEVELS);
         themeLabel.setText("Tema: " + puzzle.theme);
@@ -159,5 +160,17 @@ public class WordSearchActivity extends Activity implements WordSearchView.Liste
 
     @Override
     public void onMiss() {
+    }
+
+    @Override
+    protected void onResume() {
+        super.onResume();
+        if (shownScene > 0) Sound.ambient(this, shownScene);
+    }
+
+    @Override
+    protected void onPause() {
+        super.onPause();
+        Sound.stopAmbient();
     }
 }

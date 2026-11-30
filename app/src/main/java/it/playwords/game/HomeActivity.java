@@ -13,6 +13,18 @@ public class HomeActivity extends Activity {
     public static final String EXTRA_PLAYER = "player";
 
     private String playerId;
+    private int homeScene = 1;
+
+    private void refreshSoundButton() {
+        ((android.widget.Button) findViewById(R.id.btnSound))
+                .setText(Sound.isEnabled(this) ? "🔊 Suoni: sì" : "🔇 Suoni: no");
+    }
+
+    @Override
+    protected void onPause() {
+        super.onPause();
+        Sound.stopAmbient();
+    }
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -26,6 +38,11 @@ public class HomeActivity extends Activity {
         findViewById(R.id.btnRanking).setOnClickListener(v ->
                 startActivity(new Intent(this, LeaderboardActivity.class)));
         findViewById(R.id.btnChange).setOnClickListener(v -> finish());
+        findViewById(R.id.btnSound).setOnClickListener(v -> {
+            Sound.setEnabled(this, !Sound.isEnabled(this));
+            if (Sound.isEnabled(this)) Sound.ambient(this, homeScene);
+            refreshSoundButton();
+        });
     }
 
     private void open(Class<?> cls, String extra) {
@@ -55,6 +72,9 @@ public class HomeActivity extends Activity {
         int scene = Levels.level(p.round);
         ((ImageView) findViewById(R.id.bg)).setImageResource(Levels.background(scene));
         ((AmbientView) findViewById(R.id.ambient)).setLevel(scene);
+        homeScene = scene;
+        Sound.ambient(this, scene);
+        refreshSoundButton();
         View card = findViewById(R.id.cardWords);
         card.setScaleX(0.96f);
         card.animate().scaleX(1f).setDuration(200).start();

@@ -30,6 +30,8 @@ public class WinActivity extends Activity {
         View burst = findViewById(R.id.burst);
         View crown = findViewById(R.id.crown);
         TextView youWin = findViewById(R.id.youWin);
+        youWin.setTypeface(Celebration.font(this));
+        youWin.setTextSize(78);
         TextView details = findViewById(R.id.details);
         View restart = findViewById(R.id.btnRestart);
         View menu = findViewById(R.id.btnMenu);

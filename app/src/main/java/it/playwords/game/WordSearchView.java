@@ -142,12 +142,16 @@ public class WordSearchView extends View {
                 selC0 = c;
                 selR1 = r;
                 selC1 = c;
+                Sound.tap(getContext(), 1);
                 getParent().requestDisallowInterceptTouchEvent(true);
                 invalidate();
                 return true;
             case MotionEvent.ACTION_MOVE:
                 if (selR0 < 0) return true;
+                int before = Math.max(Math.abs(selR1 - selR0), Math.abs(selC1 - selC0));
                 snap(e.getX() / cs - 0.5f, e.getY() / cs - 0.5f);
+                int after = Math.max(Math.abs(selR1 - selR0), Math.abs(selC1 - selC0));
+                if (after != before) Sound.tap(getContext(), after + 1);
                 invalidate();
                 return true;
             case MotionEvent.ACTION_UP:
@@ -158,10 +162,12 @@ public class WordSearchView extends View {
                     p.found = true;
                     markFound(p);
                     selR0 = -1;
+                    Sound.ok(getContext());
                     if (listener != null) listener.onFound(p);
                 } else if (selR0 != selR1 || selC0 != selC1) {
                     missFlash = 0x88E53935;
                     postDelayed(clearSel, 300);
+                    Sound.bad(getContext());
                     if (listener != null) listener.onMiss();
                 } else {
                     selR0 = -1;

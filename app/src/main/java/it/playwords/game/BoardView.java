@@ -156,7 +156,10 @@ public class BoardView extends View {
                 flashColor = 0;
                 path.clear();
                 int c = cellAt(e.getX(), e.getY(), false);
-                if (c >= 0) path.add(c);
+                if (c >= 0) {
+                    path.add(c);
+                    Sound.tap(getContext(), 1);
+                }
                 notifyWord();
                 getParent().requestDisallowInterceptTouchEvent(true);
                 invalidate();
@@ -172,6 +175,7 @@ public class BoardView extends View {
                         invalidate();
                     } else if (!path.contains(c) && adjacent(last, c)) {
                         path.add(c);
+                        Sound.tap(getContext(), path.size());
                         notifyWord();
                         invalidate();
                     }
@@ -181,6 +185,11 @@ public class BoardView extends View {
             case MotionEvent.ACTION_UP: {
                 if (listener != null && !path.isEmpty()) {
                     int res = listener.onWordSubmitted(currentWord(), new ArrayList<>(path));
+                    if (path.size() > 1) {
+                        if (res == RESULT_NEW) Sound.ok(getContext());
+                        else if (res == RESULT_ALREADY) Sound.dup(getContext());
+                        else Sound.bad(getContext());
+                    }
                     flashColor = res == RESULT_NEW ? COLOR_OK
                             : res == RESULT_ALREADY ? COLOR_ALREADY : COLOR_BAD;
                     invalidate();
