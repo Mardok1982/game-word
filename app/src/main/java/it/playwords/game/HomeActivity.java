@@ -3,41 +3,31 @@ package it.playwords.game;
 import android.app.Activity;
 import android.content.Intent;
 import android.os.Bundle;
-import android.view.View;
+import android.widget.Button;
 import android.widget.ImageView;
 import android.widget.TextView;
 
-/** Menu del giocatore: scegli tra Play with the words, Crucipuzzle e Quiz Film. */
+/** Schermata iniziale: i quattro giochi, il profilo e i suoni. L'app è per una sola persona. */
 public class HomeActivity extends Activity {
 
-    public static final String EXTRA_PLAYER = "player";
-
-    private String playerId;
+    private PlayerStore store;
+    private Player player;
     private int homeScene = 1;
-
-    private void refreshSoundButton() {
-        ((android.widget.Button) findViewById(R.id.btnSound))
-                .setText(Sound.isEnabled(this) ? "🔊 Suoni: sì" : "🔇 Suoni: no");
-    }
-
-    @Override
-    protected void onPause() {
-        super.onPause();
-        Sound.stopAmbient();
-    }
+    private boolean askedProfile;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_home);
-        playerId = getIntent().getStringExtra(EXTRA_PLAYER);
+        store = new PlayerStore(this);
+        ((TextView) findViewById(R.id.appTitle)).setTypeface(Celebration.font(this));
 
         findViewById(R.id.cardWords).setOnClickListener(v -> open(GameActivity.class, GameActivity.EXTRA_PLAYER));
         findViewById(R.id.cardSearch).setOnClickListener(v -> open(WordSearchActivity.class, WordSearchActivity.EXTRA_PLAYER));
         findViewById(R.id.cardQuiz).setOnClickListener(v -> open(QuizActivity.class, QuizActivity.EXTRA_PLAYER));
-        findViewById(R.id.btnRanking).setOnClickListener(v ->
-                startActivity(new Intent(this, LeaderboardActivity.class)));
-        findViewById(R.id.btnChange).setOnClickListener(v -> finish());
+        findViewById(R.id.cardMemory).setOnClickListener(v -> open(MemoryActivity.class, MemoryActivity.EXTRA_PLAYER));
+        findViewById(R.id.btnProfile).setOnClickListener(v -> openProfile());
+        findViewById(R.id.avatar).setOnClickListener(v -> openProfile());
         findViewById(R.id.btnSound).setOnClickListener(v -> {
             Sound.setEnabled(this, !Sound.isEnabled(this));
             if (Sound.isEnabled(this)) Sound.ambient(this, homeScene);
@@ -46,37 +36,59 @@ public class HomeActivity extends Activity {
     }
 
     private void open(Class<?> cls, String extra) {
+        if (player == null) return;
         Intent i = new Intent(this, cls);
-        i.putExtra(extra, playerId);
+        i.putExtra(extra, player.id);
+        startActivity(i);
+    }
+
+    private void openProfile() {
+        Intent i = new Intent(this, PlayerActivity.class);
+        if (player != null) i.putExtra(PlayerActivity.EXTRA_PLAYER, player.id);
         startActivity(i);
     }
 
     @Override
     protected void onResume() {
         super.onResume();
-        Player p = new PlayerStore(this).get(playerId);
-        if (p == null) {
-            finish();
+        player = store.main();
+        if (player == null) {
+            // primo avvio: prima si crea il profilo (nome e foto)
+            if (askedProfile) {
+                finish();
+            } else {
+                askedProfile = true;
+                openProfile();
+            }
             return;
         }
-        ImageUtil.showAvatar((ImageView) findViewById(R.id.avatar), p);
-        ((TextView) findViewById(R.id.hello)).setText("Ciao " + p.name + "!");
+        ImageUtil.showAvatar((ImageView) findViewById(R.id.avatar), player);
+        ((TextView) findViewById(R.id.hello)).setText("Ciao " + player.name + "!");
 
-        ((TextView) findViewById(R.id.infoWords)).setText(p.progressLabel()
-                + (p.wins > 0 ? "  👑 x" + p.wins : ""));
-        ((TextView) findViewById(R.id.infoSearch)).setText("Livello " + p.wsLevel + "/" + WordSearch.LEVELS
-                + " · " + WordSearch.themeName(p.wsLevel));
-        ((TextView) findViewById(R.id.infoQuiz)).setText("Livello " + p.quizLevel + "/" + QuizActivity.levels()
-                + " · " + p.quizCorrect + " risposte giuste");
+        ((TextView) findViewById(R.id.infoWords)).setText(player.progressLabel()
+                + (player.wins > 0 ? "  👑 x" + player.wins : ""));
+        ((TextView) findViewById(R.id.infoSearch)).setText("Livello " + player.wsLevel + "/" + WordSearch.LEVELS
+                + " · " + WordSearch.themeName(player.wsLevel));
+        ((TextView) findViewById(R.id.infoQuiz)).setText("Livello " + player.quizLevel + "/" + QuizActivity.levels()
+                + " · " + player.quizCorrect + " risposte giuste");
+        ((TextView) findViewById(R.id.infoMemory)).setText("Livello " + player.memLevel + "/" + MemoryGame.LEVELS
+                + " · " + MemoryGame.themeName(player.memLevel));
 
-        int scene = Levels.level(p.round);
-        ((ImageView) findViewById(R.id.bg)).setImageResource(Levels.background(scene));
-        ((AmbientView) findViewById(R.id.ambient)).setLevel(scene);
-        homeScene = scene;
-        Sound.ambient(this, scene);
+        homeScene = Levels.level(player.round);
+        ((ImageView) findViewById(R.id.bg)).setImageResource(Levels.background(homeScene));
+        ((AmbientView) findViewById(R.id.ambient)).setLevel(homeScene);
+        Sound.ambient(this, homeScene);
         refreshSoundButton();
-        View card = findViewById(R.id.cardWords);
-        card.setScaleX(0.96f);
-        card.animate().scaleX(1f).setDuration(200).start();
+    }
+
+    private void refreshSoundButton() {
+        ((Button) findViewById(R.id.btnSound))
+                .setText(Sound.isEnabled(this) ? "🔊 Suoni: sì" : "🔇 Suoni: no");
+    }
+
+    @Override
+    protected void onPause() {
+        super.onPause();
+        Sound.stopAmbient();
     }
 }

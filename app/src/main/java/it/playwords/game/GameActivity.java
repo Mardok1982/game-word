@@ -197,6 +197,7 @@ public class GameActivity extends Activity implements BoardView.Listener {
             int bonus = early ? (int) (remainingMs / 1000 / 3) : 0;
             int total = score + bonus;
             player.runScore += total;
+            player.wordsPoints += total;
             player.round++;
             player.bestRound = Math.max(player.bestRound, player.round);
             player.bestScore = Math.max(player.bestScore, player.runScore);

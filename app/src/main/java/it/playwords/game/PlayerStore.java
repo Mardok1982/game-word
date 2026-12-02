@@ -15,7 +15,6 @@ import java.io.InputStream;
 import java.io.OutputStream;
 import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
-import java.util.Collections;
 import java.util.List;
 import java.util.UUID;
 
@@ -67,6 +66,15 @@ public class PlayerStore {
         }
     }
 
+    /** L'app è per una sola persona: il profilo principale (quello più usato), o null se non c'è. */
+    public Player main() {
+        Player best = null;
+        for (Player p : loadAll()) {
+            if (best == null || p.progress() > best.progress()) best = p;
+        }
+        return best;
+    }
+
     public Player get(String id) {
         for (Player p : loadAll()) if (p.id.equals(id)) return p;
         return null;
@@ -93,23 +101,5 @@ public class PlayerStore {
         }
         if (player.photoPath != null) new File(player.photoPath).delete();
         saveAll(list);
-    }
-
-    /** Classifica per gioco (vedi PlayerAdapter.MODE_*). */
-    public List<Player> ranking(int mode) {
-        List<Player> list = loadAll();
-        if (mode == PlayerAdapter.MODE_SEARCH) {
-            Collections.sort(list, (a, b) -> a.wsDone != b.wsDone ? b.wsDone - a.wsDone : b.wsLevel - a.wsLevel);
-        } else if (mode == PlayerAdapter.MODE_QUIZ) {
-            Collections.sort(list, (a, b) -> a.quizCorrect != b.quizCorrect
-                    ? b.quizCorrect - a.quizCorrect : b.quizLevel - a.quizLevel);
-        } else {
-            Collections.sort(list, (a, b) -> {
-                if (a.bestScore != b.bestScore) return b.bestScore - a.bestScore;
-                if (a.wins != b.wins) return b.wins - a.wins;
-                return b.bestRound - a.bestRound;
-            });
-        }
-        return list;
     }
 }

@@ -7,14 +7,19 @@ import android.net.Uri;
 import android.os.Bundle;
 import android.text.Editable;
 import android.text.TextWatcher;
+import android.view.LayoutInflater;
+import android.view.View;
 import android.widget.Button;
+import android.widget.LinearLayout;
+import android.widget.TextView;
 import android.widget.EditText;
 import android.widget.ImageView;
 import android.widget.Toast;
 
 import java.io.File;
+import java.util.Locale;
 
-/** Crea o modifica un giocatore: nome + foto dal telefono. */
+/** Profilo: nome, foto dal telefono e punti accumulati in ogni gioco. */
 public class PlayerActivity extends Activity {
 
     public static final String EXTRA_PLAYER = "player";
@@ -43,9 +48,12 @@ public class PlayerActivity extends Activity {
         if (isNew) {
             player = new Player();
         } else {
-            ((android.widget.TextView) findViewById(R.id.title)).setText("Modifica giocatore");
+            ((TextView) findViewById(R.id.title)).setText("Il mio profilo");
             save.setText("Salva");
             name.setText(player.name);
+            findViewById(R.id.btnBack).setVisibility(View.VISIBLE);
+            findViewById(R.id.btnBack).setOnClickListener(v -> finish());
+            showStats();
         }
         refreshAvatar();
 
@@ -67,6 +75,34 @@ public class PlayerActivity extends Activity {
         avatar.setOnClickListener(v -> pickPhoto());
         findViewById(R.id.btnPhoto).setOnClickListener(v -> pickPhoto());
         save.setOnClickListener(v -> save());
+    }
+
+    /** Punti accumulati divisi per gioco, con un dettaglio sui progressi. */
+    private void showStats() {
+        findViewById(R.id.stats).setVisibility(View.VISIBLE);
+        TextView total = findViewById(R.id.total);
+        total.setTypeface(Celebration.font(this));
+        total.setText(String.format(Locale.ITALY, "%,d punti in tutto", player.totalPoints()));
+        LinearLayout rows = findViewById(R.id.statRows);
+        rows.removeAllViews();
+        addRow(rows, "🔤", "Play with the words", player.wordsPoints,
+                player.progressLabel() + " · record " + player.bestScore
+                        + (player.wins > 0 ? " · 👑 x" + player.wins : ""));
+        addRow(rows, "🔍", "Crucipuzzle", player.wsPoints,
+                player.wsDone + " quadri completati · livello " + player.wsLevel);
+        addRow(rows, "🎬", "Quiz Film", player.quizPoints,
+                player.quizCorrect + " risposte giuste · livello " + player.quizLevel);
+        addRow(rows, "🃏", "Memory", player.memPoints,
+                player.memDone + " livelli · " + player.memStars + " ⭐ · livello " + player.memLevel);
+    }
+
+    private void addRow(LinearLayout parent, String emoji, String title, int points, String detail) {
+        View row = LayoutInflater.from(this).inflate(R.layout.item_stat, parent, false);
+        ((TextView) row.findViewById(R.id.statEmoji)).setText(emoji);
+        ((TextView) row.findViewById(R.id.statTitle)).setText(title);
+        ((TextView) row.findViewById(R.id.statDetail)).setText(detail);
+        ((TextView) row.findViewById(R.id.statPoints)).setText(String.format(Locale.ITALY, "%,d", points));
+        parent.addView(row);
     }
 
     private void refreshAvatar() {
@@ -125,11 +161,7 @@ public class PlayerActivity extends Activity {
             newPhotoPath = null;
         }
         store.save(player);
-        if (isNew) {
-            Intent i = new Intent(this, HomeActivity.class);
-            i.putExtra(HomeActivity.EXTRA_PLAYER, player.id);
-            startActivity(i);
-        }
+        Toast.makeText(this, isNew ? "Profilo creato, si gioca!" : "Profilo salvato", Toast.LENGTH_SHORT).show();
         finish();
     }
 

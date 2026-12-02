@@ -27,11 +27,20 @@
             android:orientation="vertical"
             android:padding="20dp">
 
+            <TextView
+                android:id="@+id/appTitle"
+                style="@style/ShadowText"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Mary Game"
+                android:textColor="#FFEB3B"
+                android:textSize="46sp" />
+
             <ImageView
                 android:id="@+id/avatar"
-                android:layout_width="96dp"
-                android:layout_height="96dp"
-                android:layout_marginTop="12dp" />
+                android:layout_width="88dp"
+                android:layout_height="88dp"
+                android:layout_marginTop="4dp" />
 
             <TextView
                 android:id="@+id/hello"
@@ -46,7 +55,7 @@
                 style="@style/ShadowText"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_marginBottom="14dp"
+                android:layout_marginBottom="6dp"
                 android:text="A cosa giochiamo?"
                 android:textSize="17sp" />
 
@@ -92,6 +101,20 @@
                 </LinearLayout>
             </LinearLayout>
 
+            <LinearLayout
+                android:id="@+id/cardMemory"
+                style="@style/GameCard">
+
+                <TextView style="@style/GameCardEmoji" android:text="🃏" />
+
+                <LinearLayout style="@style/GameCardTexts">
+
+                    <TextView style="@style/GameCardTitle" android:text="Memory" />
+
+                    <TextView android:id="@+id/infoMemory" style="@style/GameCardInfo" />
+                </LinearLayout>
+            </LinearLayout>
+
             <Space
                 android:layout_width="match_parent"
                 android:layout_height="0dp"
@@ -99,12 +122,12 @@
                 android:minHeight="12dp" />
 
             <Button
-                android:id="@+id/btnRanking"
+                android:id="@+id/btnProfile"
                 style="@style/BigButton"
                 android:layout_width="match_parent"
                 android:layout_marginTop="12dp"
                 android:background="@drawable/btn_purple"
-                android:text="🏆 Classifica" />
+                android:text="👤 Profilo e punti" />
 
             <Button
                 android:id="@+id/btnSound"
@@ -112,16 +135,6 @@
                 android:layout_width="match_parent"
                 android:layout_height="46dp"
                 android:layout_marginTop="10dp"
-                android:background="@drawable/btn_purple"
-                android:textSize="16sp" />
-
-            <Button
-                android:id="@+id/btnChange"
-                style="@style/BigButton"
-                android:layout_width="match_parent"
-                android:layout_height="46dp"
-                android:layout_marginTop="10dp"
-                android:text="Cambia giocatore"
                 android:textSize="16sp" />
         </LinearLayout>
     </ScrollView>

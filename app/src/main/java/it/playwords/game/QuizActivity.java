@@ -254,6 +254,7 @@ public class QuizActivity extends Activity {
     private void finishLevel() {
         for (Button b : buttons) b.setVisibility(View.INVISIBLE);
         int level = level();
+        player.quizPoints += correct * 10 + (correct >= TO_PASS ? 50 : 0);
         if (correct >= TO_PASS) {
             boolean last = level >= levels();
             player.quizLevel = last ? 1 : level + 1;

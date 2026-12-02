@@ -18,6 +18,24 @@ public class Player {
     public int quizLevel = 1;     // quiz film: prossimo livello
     public int quizCorrect;       // quiz film: risposte giuste in totale
     public int quizRounds;        // quiz film: volte che ha finito tutti i livelli
+    public int memLevel = 1;      // memory: prossimo livello
+    public int memDone;           // memory: livelli completati in totale
+    public int memStars;          // memory: stelle raccolte in totale
+
+    // punti accumulati in ogni gioco
+    public int wordsPoints;
+    public int wsPoints;
+    public int quizPoints;
+    public int memPoints;
+
+    public int totalPoints() {
+        return wordsPoints + wsPoints + quizPoints + memPoints;
+    }
+
+    /** Quanto ha giocato in tutto: serve a scegliere il profilo principale se ce n'è più d'uno. */
+    int progress() {
+        return totalPoints() + bestRound * 10 + wsDone * 10 + quizCorrect + memDone * 10;
+    }
 
     JSONObject toJson() throws JSONException {
         JSONObject o = new JSONObject();
@@ -34,6 +52,13 @@ public class Player {
         o.put("quizLevel", quizLevel);
         o.put("quizCorrect", quizCorrect);
         o.put("quizRounds", quizRounds);
+        o.put("memLevel", memLevel);
+        o.put("memDone", memDone);
+        o.put("memStars", memStars);
+        o.put("wordsPoints", wordsPoints);
+        o.put("wsPoints", wsPoints);
+        o.put("quizPoints", quizPoints);
+        o.put("memPoints", memPoints);
         return o;
     }
 
@@ -52,6 +77,14 @@ public class Player {
         p.quizLevel = Math.max(1, o.optInt("quizLevel", 1));
         p.quizCorrect = o.optInt("quizCorrect");
         p.quizRounds = o.optInt("quizRounds");
+        p.memLevel = Math.max(1, o.optInt("memLevel", 1));
+        p.memDone = o.optInt("memDone");
+        p.memStars = o.optInt("memStars");
+        // punti per gioco: se mancano (versioni precedenti) li stimiamo dai progressi già fatti
+        p.wordsPoints = o.has("wordsPoints") ? o.optInt("wordsPoints") : Math.max(p.bestScore, p.runScore);
+        p.wsPoints = o.has("wsPoints") ? o.optInt("wsPoints") : p.wsDone * 100;
+        p.quizPoints = o.has("quizPoints") ? o.optInt("quizPoints") : p.quizCorrect * 10;
+        p.memPoints = o.optInt("memPoints");
         return p;
     }
 

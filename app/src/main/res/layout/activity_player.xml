@@ -40,7 +40,7 @@
                     android:id="@+id/title"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="Nuovo giocatore"
+                    android:text="Ciao! Come ti chiami?"
                     android:textColor="#4527A0"
                     android:textSize="26sp"
                     android:textStyle="bold" />
@@ -85,12 +85,54 @@
                     android:paddingEnd="14dp"
                     android:textSize="20sp" />
 
+                <LinearLayout
+                    android:id="@+id/stats"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="22dp"
+                    android:orientation="vertical"
+                    android:visibility="gone">
+
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="I tuoi punti"
+                        android:textColor="#4527A0"
+                        android:textSize="20sp"
+                        android:textStyle="bold" />
+
+                    <TextView
+                        android:id="@+id/total"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="2dp"
+                        android:textColor="#F57C00"
+                        android:textSize="34sp" />
+
+                    <LinearLayout
+                        android:id="@+id/statRows"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical" />
+                </LinearLayout>
+
                 <Button
                     android:id="@+id/btnSave"
                     style="@style/BigButton"
                     android:layout_width="match_parent"
                     android:layout_marginTop="22dp"
                     android:text="Inizia a giocare ▶" />
+
+                <Button
+                    android:id="@+id/btnBack"
+                    style="@style/BigButton"
+                    android:layout_width="match_parent"
+                    android:layout_height="46dp"
+                    android:layout_marginTop="10dp"
+                    android:background="@drawable/btn_purple"
+                    android:text="Indietro"
+                    android:textSize="16sp"
+                    android:visibility="gone" />
             </LinearLayout>
         </LinearLayout>
     </ScrollView>

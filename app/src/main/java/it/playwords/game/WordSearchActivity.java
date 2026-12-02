@@ -138,6 +138,7 @@ public class WordSearchActivity extends Activity implements WordSearchView.Liste
             grid.setGridEnabled(false);
             int done = puzzle.level;
             player.wsDone++;
+            player.wsPoints += puzzle.words.size() * 10 + 50;
             boolean allDone = done >= WordSearch.LEVELS;
             player.wsLevel = allDone ? 1 : done + 1;
             store.save(player);

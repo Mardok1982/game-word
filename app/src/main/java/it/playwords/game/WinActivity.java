@@ -96,10 +96,7 @@ public class WinActivity extends Activity {
             startActivity(i);
             finish();
         });
-        menu.setOnClickListener(v -> {
-            startActivity(new Intent(this, LeaderboardActivity.class));
-            finish();
-        });
+        menu.setOnClickListener(v -> finish());
     }
 
     @Override
