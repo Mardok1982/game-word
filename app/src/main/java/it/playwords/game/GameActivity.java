@@ -25,7 +25,6 @@ import java.util.Set;
 public class GameActivity extends Activity implements BoardView.Listener {
 
     public static final String EXTRA_PLAYER = "player";
-    private static final int MIN_WORDS = 50;
 
     private PlayerStore store;
     private Player player;
@@ -136,7 +135,8 @@ public class GameActivity extends Activity implements BoardView.Listener {
         resetRoundViews();
         prepareNextBoard();
 
-        String details = "Obiettivo: " + target + " punti\nTempo: " + formatTime(secs * 1000L);
+        int size = Levels.gridSize(player.round);
+        String details = "Griglia " + size + "×" + size + " · Obiettivo: " + target + " punti\nTempo: " + formatTime(secs * 1000L);
         if (inLevel == 1) {
             showOverlay("Livello " + level, Levels.name(level),
                     "Prova 1 di 10\n" + details, "Via! ▶", this::startRound,
@@ -150,9 +150,11 @@ public class GameActivity extends Activity implements BoardView.Listener {
     /** Genera la griglia in anticipo mentre il giocatore legge la schermata. */
     private void prepareNextBoard() {
         nextTiles = null;
+        final int size = Levels.gridSize(player.round);
+        final int minWords = Levels.minWords(player.round);
         new Thread(() -> {
             Set<String> sol = new HashSet<>();
-            String[] t = game.newBoard(dict, MIN_WORDS, sol);
+            String[] t = game.newBoard(dict, size, minWords, sol);
             runOnUiThread(() -> {
                 nextTiles = t;
                 nextSolutions.clear();
@@ -174,6 +176,9 @@ public class GameActivity extends Activity implements BoardView.Listener {
         found.clear();
         score = 0;
         targetReached = false;
+        int available = 0;
+        for (String w : solutions) if (dict.isCommon(w)) available += WordGame.wordPoints(w);
+        target = Levels.target(player.round, available);
         board.setTiles(tiles);
         board.setBoardEnabled(true);
         playing = true;

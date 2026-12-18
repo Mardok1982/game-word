@@ -67,13 +67,14 @@ public class WordGame {
         return "e";
     }
 
-    /** Genera una griglia con almeno minWords parole possibili. */
-    public String[] newBoard(Dictionary dict, int minWords, Set<String> outSolutions) {
+    /** Genera una griglia size×size con almeno minWords parole possibili. */
+    public String[] newBoard(Dictionary dict, int size, int minWords, Set<String> outSolutions) {
         String[] best = null;
         Set<String> bestSol = null;
-        for (int attempt = 0; attempt < 60; attempt++) {
-            String[] t = new String[16];
-            for (int i = 0; i < 16; i++) t[i] = randomTile();
+        int attempts = size <= 4 ? 60 : (size == 5 ? 30 : 15);
+        for (int attempt = 0; attempt < attempts; attempt++) {
+            String[] t = new String[size * size];
+            for (int i = 0; i < t.length; i++) t[i] = randomTile();
             Set<String> sol = solve(dict, t);
             if (bestSol == null || sol.size() > bestSol.size()) {
                 best = t;
@@ -89,13 +90,24 @@ public class WordGame {
     /** Tutte le parole (3+ lettere) che si possono formare nella griglia. */
     public static Set<String> solve(Dictionary dict, String[] tiles) {
         Set<String> found = new HashSet<>();
-        boolean[] used = new boolean[16];
+        boolean[] used = new boolean[tiles.length];
         StringBuilder sb = new StringBuilder();
-        for (int i = 0; i < 16; i++) dfs(dict, tiles, i, used, sb, found);
+        int size = (int) Math.round(Math.sqrt(tiles.length));
+        for (int i = 0; i < tiles.length; i++) dfs(dict, tiles, size, i, used, sb, found);
         return found;
     }
 
-    private static void dfs(Dictionary dict, String[] tiles, int i, boolean[] used,
+    /** Punti di una parola scritta (la "u" dopo la "q" sta sulla stessa tessera). */
+    public static int wordPoints(String w) {
+        int p = 0;
+        for (int i = 0; i < w.length(); i++) {
+            if (w.charAt(i) == 'u' && i > 0 && w.charAt(i - 1) == 'q') continue;
+            p += letterPoints(w.charAt(i));
+        }
+        return p + lengthBonus(w.length());
+    }
+
+    private static void dfs(Dictionary dict, String[] tiles, int size, int i, boolean[] used,
                             StringBuilder sb, Set<String> found) {
         int before = sb.length();
         sb.append(tiles[i]);
@@ -103,13 +115,13 @@ public class WordGame {
         if (dict.hasPrefix(s)) {
             if (s.length() >= 3 && dict.contains(s)) found.add(s);
             used[i] = true;
-            int r = i / 4, c = i % 4;
+            int r = i / size, c = i % size;
             for (int dr = -1; dr <= 1; dr++) {
                 for (int dc = -1; dc <= 1; dc++) {
                     int rr = r + dr, cc = c + dc;
-                    if (rr < 0 || cc < 0 || rr > 3 || cc > 3) continue;
-                    int j = rr * 4 + cc;
-                    if (!used[j]) dfs(dict, tiles, j, used, sb, found);
+                    if (rr < 0 || cc < 0 || rr >= size || cc >= size) continue;
+                    int j = rr * size + cc;
+                    if (!used[j]) dfs(dict, tiles, size, j, used, sb, found);
                 }
             }
             used[i] = false;

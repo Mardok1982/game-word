@@ -60,8 +60,38 @@ public final class Levels {
         return (int) (Math.round(s / 5.0) * 5);
     }
 
-    /** Punti da raggiungere per superare la prova. */
+    /** Lato della griglia: 4×4 nei livelli 1-3, 5×5 nei livelli 4-7, 6×6 negli ultimi tre. */
+    public static int gridSize(int round) {
+        int level = level(round);
+        if (level <= 3) return 4;
+        if (level <= 7) return 5;
+        return 6;
+    }
+
+    /**
+     * Parole che la griglia deve permettere di formare: crescono a ogni prova,
+     * così andando avanti ci sono sempre più combinazioni.
+     */
+    public static int minWords(int round) {
+        int size = gridSize(round);
+        int inSize = size == 4 ? round : (size == 5 ? round - 30 : round - 70);
+        int base = size == 4 ? 150 : (size == 5 ? 400 : 800);
+        int step = size == 4 ? 3 : (size == 5 ? 5 : 10);
+        return base + inSize * step;
+    }
+
+    /** Punti da raggiungere per superare la prova (salgono con la griglia). */
     public static int target(int round) {
-        return 15 + (int) Math.round(round * 0.55);
+        int size = gridSize(round);
+        if (size == 4) return 15 + (int) Math.round(round * 0.55);           // 15 → 31
+        if (size == 5) return 32 + (int) Math.round((round - 30) * 0.7);      // 32 → 59
+        return 60 + (int) Math.round((round - 70) * 1.0);                    // 60 → 89
+    }
+
+    /** Obiettivo della prova per una griglia precisa: mai più di un terzo dei punti possibili. */
+    public static int target(int round, int pointsAvailable) {
+        int t = target(round);
+        if (pointsAvailable <= 0) return t;
+        return Math.max(10, Math.min(t, pointsAvailable / 3));
     }
 }

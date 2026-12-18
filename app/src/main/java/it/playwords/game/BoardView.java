@@ -12,10 +12,11 @@ import android.view.View;
 import java.util.ArrayList;
 import java.util.List;
 
-/** Griglia 4x4 stile Ruzzle: si trascina il dito sulle lettere vicine. */
+/** Griglia stile Ruzzle (4x4, 5x5 o 6x6): si trascina il dito sulle lettere vicine. */
 public class BoardView extends View {
 
-    public static final int SIZE = 4;
+    /** Lato della griglia: si ricava dal numero di tessere (16, 25 o 36). */
+    private int size = 4;
 
     public static final int RESULT_NEW = 1;
     public static final int RESULT_ALREADY = 2;
@@ -29,7 +30,7 @@ public class BoardView extends View {
         int onWordSubmitted(String word, List<Integer> path);
     }
 
-    private String[] tiles = new String[SIZE * SIZE];
+    private String[] tiles = new String[16];
     private final List<Integer> path = new ArrayList<>();
     private Listener listener;
     private boolean enabledBoard = true;
@@ -70,6 +71,7 @@ public class BoardView extends View {
 
     public void setTiles(String[] t) {
         tiles = t.clone();
+        size = (int) Math.round(Math.sqrt(tiles.length));
         path.clear();
         flashColor = 0;
         invalidate();
@@ -92,7 +94,7 @@ public class BoardView extends View {
     }
 
     private float cell() {
-        return getWidth() / (float) SIZE;
+        return getWidth() / (float) size;
     }
 
     @Override
@@ -104,7 +106,7 @@ public class BoardView extends View {
         linePaint.setStrokeWidth(cs * 0.16f);
 
         for (int i = 0; i < tiles.length; i++) {
-            int r = i / SIZE, c = i % SIZE;
+            int r = i / size, c = i % size;
             rect.set(c * cs + pad, r * cs + pad, (c + 1) * cs - pad, (r + 1) * cs - pad);
             boolean sel = path.contains(i);
             tilePaint.setColor(sel ? (flashColor != 0 ? flashColor : COLOR_TILE_SEL) : COLOR_TILE);
@@ -119,8 +121,8 @@ public class BoardView extends View {
 
         for (int k = 1; k < path.size(); k++) {
             int a = path.get(k - 1), b = path.get(k);
-            canvas.drawLine((a % SIZE + 0.5f) * cs, (a / SIZE + 0.5f) * cs,
-                    (b % SIZE + 0.5f) * cs, (b / SIZE + 0.5f) * cs, linePaint);
+            canvas.drawLine((a % size + 0.5f) * cs, (a / size + 0.5f) * cs,
+                    (b % size + 0.5f) * cs, (b / size + 0.5f) * cs, linePaint);
         }
     }
 
@@ -128,16 +130,16 @@ public class BoardView extends View {
     private int cellAt(float x, float y, boolean strict) {
         float cs = cell();
         int c = (int) (x / cs), r = (int) (y / cs);
-        if (c < 0 || r < 0 || c >= SIZE || r >= SIZE) return -1;
+        if (c < 0 || r < 0 || c >= size || r >= size) return -1;
         if (strict) {
             float dx = x - (c + 0.5f) * cs, dy = y - (r + 0.5f) * cs;
             if (dx * dx + dy * dy > (cs * 0.38f) * (cs * 0.38f)) return -1;
         }
-        return r * SIZE + c;
+        return r * size + c;
     }
 
-    private static boolean adjacent(int a, int b) {
-        int dr = Math.abs(a / SIZE - b / SIZE), dc = Math.abs(a % SIZE - b % SIZE);
+    private boolean adjacent(int a, int b) {
+        int dr = Math.abs(a / size - b / size), dc = Math.abs(a % size - b % size);
         return a != b && dr <= 1 && dc <= 1;
     }
 
