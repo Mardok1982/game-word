@@ -50,6 +50,7 @@ public class Player {
         o.put("wsLevel", wsLevel);
         o.put("wsDone", wsDone);
         o.put("quizLevel", quizLevel);
+        o.put("quizVersion", 2);
         o.put("quizCorrect", quizCorrect);
         o.put("quizRounds", quizRounds);
         o.put("memLevel", memLevel);
@@ -75,6 +76,8 @@ public class Player {
         p.wsLevel = Math.max(1, o.optInt("wsLevel", 1));
         p.wsDone = o.optInt("wsDone");
         p.quizLevel = Math.max(1, o.optInt("quizLevel", 1));
+        // versione 2: il quiz è diventato "Quiz Attori" (anni '40-'60), si riparte dal livello 1
+        if (o.optInt("quizVersion", 1) < 2) p.quizLevel = 1;
         p.quizCorrect = o.optInt("quizCorrect");
         p.quizRounds = o.optInt("quizRounds");
         p.memLevel = Math.max(1, o.optInt("memLevel", 1));

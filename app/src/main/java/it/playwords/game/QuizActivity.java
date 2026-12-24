@@ -25,13 +25,25 @@ import java.util.List;
 import java.util.Map;
 import java.util.Random;
 
-/** Quiz sui film dagli anni '60 a oggi: livelli da 10 domande, servono 7 risposte giuste. */
+/**
+ * Quiz Film sugli attori dagli anni '40 agli anni '60: livelli da 10 domande.
+ * Più si va avanti, meno tempo c'è per rispondere e più risposte giuste servono.
+ */
 public class QuizActivity extends Activity {
 
     public static final String EXTRA_PLAYER = "player";
     private static final int PER_LEVEL = 10;
-    private static final int TO_PASS = 7;
-    private static final long TIME_MS = 20_000;
+    /** Risposte giuste per passare: 7 nei primi livelli, poi 8, negli ultimi 9. */
+    private int toPass() {
+        int l = level();
+        return l <= 5 ? 7 : (l <= 10 ? 8 : 9);
+    }
+
+    /** Secondi per rispondere: da 15 al primo livello fino a 8 all'ultimo. */
+    private long timeMs() {
+        int l = level();
+        return Math.max(8, 15 - (l - 1) / 2) * 1000L;
+    }
 
     static class Question {
         String decade, text;
@@ -95,7 +107,7 @@ public class QuizActivity extends Activity {
     }
 
     public static int levels() {
-        return bank == null ? 21 : (bank.size() + PER_LEVEL - 1) / PER_LEVEL;
+        return bank == null ? 16 : (bank.size() + PER_LEVEL - 1) / PER_LEVEL;
     }
 
     /** Legge quiz.json e mescola le domande di ogni decennio (sempre allo stesso modo). */
@@ -151,15 +163,15 @@ public class QuizActivity extends Activity {
         currentScene = scene;
         Sound.ambient(this, scene);
         String decade = levelQs.get(0).decade;
-        levelLabel.setText(player.name + " · Quiz Film · Livello " + level + "/" + levels());
+        levelLabel.setText(player.name + " · Quiz Attori · Livello " + level + "/" + levels());
         decadeLabel.setText("🎬 " + decade);
         updateScore();
         questionView.setText("");
         qNumber.setText("");
         for (Button b : buttons) b.setVisibility(View.INVISIBLE);
 
-        overlay.show("Quiz Film", "Livello " + level + " · " + decade,
-                PER_LEVEL + " domande, 20 secondi ciascuna.\nNe servono almeno " + TO_PASS + " giuste per passare!",
+        overlay.show("Quiz Attori", "Livello " + level + " · " + decade,
+                PER_LEVEL + " domande sugli attori, " + timeMs() / 1000 + " secondi ciascuna.\nNe servono almeno " + toPass() + " giuste per passare!",
                 "Via! ▶", () -> {
                     overlay.hide();
                     showQuestion();
@@ -195,10 +207,10 @@ public class QuizActivity extends Activity {
         stopTimer();
         timeBar.setProgress(1000);
         barAnim = ObjectAnimator.ofInt(timeBar, "progress", 1000, 0);
-        barAnim.setDuration(TIME_MS);
+        barAnim.setDuration(timeMs());
         barAnim.setInterpolator(new LinearInterpolator());
         barAnim.start();
-        timer = new CountDownTimer(TIME_MS, 1000) {
+        timer = new CountDownTimer(timeMs(), 1000) {
             @Override
             public void onTick(long ms) {
             }
@@ -254,8 +266,8 @@ public class QuizActivity extends Activity {
     private void finishLevel() {
         for (Button b : buttons) b.setVisibility(View.INVISIBLE);
         int level = level();
-        player.quizPoints += correct * 10 + (correct >= TO_PASS ? 50 : 0);
-        if (correct >= TO_PASS) {
+        player.quizPoints += correct * 10 + (correct >= toPass() ? 50 : 0);
+        if (correct >= toPass()) {
             boolean last = level >= levels();
             player.quizLevel = last ? 1 : level + 1;
             if (last) player.quizRounds++;
@@ -275,7 +287,7 @@ public class QuizActivity extends Activity {
         } else {
             store.save(player);
             overlay.show("Quasi!", correct + " risposte giuste su " + levelQs.size(),
-                    "Ne servono almeno " + TO_PASS + ". Riprova il livello!",
+                    "Ne servono almeno " + toPass() + ". Riprova il livello!",
                     "Riprova ▶", this::showIntro, "Menu", this::finish);
         }
     }

@@ -95,7 +95,7 @@
 
                 <LinearLayout style="@style/GameCardTexts">
 
-                    <TextView style="@style/GameCardTitle" android:text="Quiz Film" />
+                    <TextView style="@style/GameCardTitle" android:text="Quiz Attori" />
 
                     <TextView android:id="@+id/infoQuiz" style="@style/GameCardInfo" />
                 </LinearLayout>

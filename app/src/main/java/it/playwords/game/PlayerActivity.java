@@ -90,7 +90,7 @@ public class PlayerActivity extends Activity {
                         + (player.wins > 0 ? " · 👑 x" + player.wins : ""));
         addRow(rows, "🔍", "Crucipuzzle", player.wsPoints,
                 player.wsDone + " quadri completati · livello " + player.wsLevel);
-        addRow(rows, "🎬", "Quiz Film", player.quizPoints,
+        addRow(rows, "🎬", "Quiz Attori", player.quizPoints,
                 player.quizCorrect + " risposte giuste · livello " + player.quizLevel);
         addRow(rows, "🃏", "Memory", player.memPoints,
                 player.memDone + " livelli · " + player.memStars + " ⭐ · livello " + player.memLevel);
